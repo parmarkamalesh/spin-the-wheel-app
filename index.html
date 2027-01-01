@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin the wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="app-header">
+        <h1>Spin the Wheel</h1>
+        <p>Add your options, customize colors &amp; duration, and spin to pick a winner.</p>
+    </header>
+
+    <main class="main-grid">
+        <!-- Left: wheel stage -->
+         <section class="wheel-card">
+            <div class="wheel-stage">
+                <div class="pointer" aria-hidden="true"></div>
+                <canvas id="wheelCanvas"></canvas>
+                <button class="spin-hub" id="hubSpinBtn" aria-label="Spin the wheel">SPIN</button>
+            </div>
+         </section>
+
+        <!-- Right: Tabled Controls -->
+         <section class="controls-card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="entriesTab">
+                    Entries <span class="tab-badge" id="entryCount"></span>
+                </button>
+                <button class="tab-btn" data-tab="resultsTab">
+                    Results <span class="tab-badge" id="resultCount">0</span>
+                </button>
+                <button class="tab-btn" data-tab="settingsTab">Settings</button>
+            </div>
+         </section>
+    <!-- Tab 1: Entries -->
+            <div class="tab-panel active" id="entriesTab">
+                <textarea id="entriesInput" placeholder="Enter one option per line...">Pizza
+Sushi
+Burgers
+Tacos
+Pasta
+Ramen
+Salad
+Curry</textarea>
+                <div class="btn-row">
+                    <button class="btn" id="shuffleBtn">Shuffle</button>
+                    <button class="btn" id="sortBtn">Sort A–Z</button>
+                    <button class="btn" id="resetBtn">Reset</button>
+                </div>
+            </div>
+
+            <!-- Tab 2: Results History -->
+            <div class="tab-panel" id="resultsTab">
+                <div class="results-list" id="resultsList">
+                    <div class="empty-state">No spins yet. Spin the wheel to see results here.</div>
+                </div>
+                <button class="btn" id="clearResultsBtn">Clear Results</button>
+            </div>
+
+            <!-- Tab 3: Settings (Colors, Duration, Sound) -->
+            <div class="tab-panel" id="settingsTab">
+                <div class="setting-group">
+                    <div class="setting-header">
+                        <span>Wheel Colors</span>
+                    </div>
+                    <div class="palette-grid" id="paletteGrid"></div>
+                </div>
+
+                <div class="setting-group">
+                    <div class="setting-header">
+                        <span>Spinning Duration</span>
+                        <span class="setting-value" id="durationValue">4.0s</span>
+                    </div>
+                    <input type="range" id="durationSlider" min="1" max="10" step="0.5" value="4">
+                </div>
+
+                <div class="setting-group">
+                    <label class="sound-toggle">
+                        <span>Tick Sound Effects</span>
+                        <input type="checkbox" id="soundCheckbox" checked>
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="mainSpinBtn">Spin the Wheel</button>
+        </section>
+    </main>
+
+    <!-- Winner Popup Modal -->
+    <div class="modal-overlay" id="winnerModal">
+        <div class="modal-box">
+            <div class="modal-label">We have a winner!</div>
+            <div class="winner-name" id="winnerText">Pizza</div>
+            <div class="modal-actions">
+                <button class="btn" id="removeWinnerBtn">Remove</button>
+                <button class="btn btn-primary" id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
